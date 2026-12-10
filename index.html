@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jatin Shete (@jat9nn) — Software Developer &amp; Cybersecurity Enthusiast</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Jatin Shete (@jat9nn) — B.Tech CSE student at Symbiosis Institute of Technology, Nagpur."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navbar (7 Routes — Jatin Sharma style, no Blogs) -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand" aria-label="Jatin Shete Home">
+        <span class="brand-hex" aria-hidden="true">JS</span>
+        <span class="brand-text">
+          <strong>Jatin Shete</strong>
+          <small>@jat9nn</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" data-nav="home">Home</a>
+        <a href="about.html" class="nav-link" data-nav="about">About</a>
+        <a href="stats.html" class="nav-link" data-nav="stats">Stats</a>
+        <a href="utilities.html" class="nav-link" data-nav="utilities">Utilities</a>
+        <a href="books.html" class="nav-link" data-nav="books">Books</a>
+        <a href="certificates.html" class="nav-link" data-nav="certificates">Certificates</a>
+        <a href="projects.html" class="nav-link" data-nav="projects">Projects</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="cmd-open-btn" aria-label="Open Command Palette">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="stats.html" class="mobile-link">Stats</a>
+      <a href="utilities.html" class="mobile-link">Utilities</a>
+      <a href="books.html" class="mobile-link">Books</a>
+      <a href="certificates.html" class="mobile-link">Certificates</a>
+      <a href="projects.html" class="mobile-link">Projects</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Home Frame: Hero Section Only -->
+  <main class="page-frame home-frame">
+    <span class="rail-crosshair top-left" aria-hidden="true">+</span>
+    <span class="rail-crosshair top-right" aria-hidden="true">+</span>
+
+    <section class="section hero-section">
+      <!-- Interactive Architectural Banner -->
+      <div class="hero-banner">
+        <canvas id="hero-banner-canvas" aria-hidden="true"></canvas>
+        <div class="banner-overlay-meta">
+          <span class="mono-pill">DIGITAL IDENTITY // ARCHITECTURE &amp; DEFENSE</span>
+          <button
+            type="button"
+            class="banner-pause-btn"
+            id="banner-pause-btn"
+            aria-pressed="false"
+            title="Pause banner motion"
+          >
+            ||
+          </button>
+        </div>
+      </div>
+
+      <!-- Avatar + Live Nagpur Clock Row -->
+      <div class="hero-identity-row">
+        <div class="avatar-cluster">
+          <button
+            type="button"
+            class="hero-avatar"
+            id="hero-avatar-btn"
+            aria-label="Flip identity badge"
+            title="Click to toggle hex commit ID"
+          >
+            <span class="avatar-face avatar-front">&lt;JS/&gt;</span>
+            <span class="avatar-face avatar-back">0x4A61</span>
+          </button>
+          <span class="click-hint" aria-hidden="true">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+              <path d="M22 3C16 1 9 4 3 12M3 12L8 12M3 12L4 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            click me!
+          </span>
+        </div>
+
+        <div class="hero-status-meta">
+          <div class="status-line">
+            <span class="live-dot" id="hero-status-dot" aria-hidden="true"></span>
+            <span id="hero-clock">--:--:-- IST</span>
+            <span class="sep">·</span>
+            <span>Nagpur, India</span>
+          </div>
+          <span class="status-sub" id="hero-live-status">SIT Nagpur · B.Tech CSE</span>
+        </div>
+      </div>
+
+      <!-- Name, Verified Badge, Rotating Role & Bio -->
+      <div class="hero-content">
+        <div class="name-row">
+          <h1 class="hero-name">Jatin Shete</h1>
+          <span class="verified-badge" title="Verified Identity (@jat9nn)" aria-label="Verified">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+            </svg>
+          </span>
+          <span class="handle-chip">@jat9nn</span>
+        </div>
+
+        <p class="hero-role">
+          <span id="rotating-role">Software Developer</span>
+          <span class="role-cursor" aria-hidden="true">|</span>
+        </p>
+
+        <p class="hero-lead">
+          B.Tech Computer Science student engineering resilient software and exploring defensive cybersecurity—from low-level C memory mechanics to modern accessible web architecture.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="contact.html" class="btn btn-primary">Let's Talk</a>
+          <a href="https://github.com/Jat9nnXD" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            GitHub ↗
+          </a>
+          <a href="about.html" class="text-link">More about me →</a>
+        </div>
+
+        <div class="social-strip" aria-label="Social Links and Terminal">
+          <a href="https://github.com/Jat9nnXD" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub (@Jat9nnXD)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/jatinshete/" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://x.com/JatinSheteXD" target="_blank" rel="noopener noreferrer" class="social-pill" title="X (@JatinSheteXD)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </a>
+          <a href="https://www.instagram.com/jat9nn/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram (@jat9nn)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="mailto:jat9nn@gmail.com" class="social-pill" title="Email jat9nn@gmail.com">
+            <span>@ Email</span>
+          </a>
+          <button type="button" class="social-pill terminal-trigger" id="terminal-open-btn" title="Open Interactive Terminal">
+            <code>&gt;_</code>
+            <span>Terminal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animesh-Inspired Vinyl + Tonearm Music UI ("HOME" Track) -->
+      <div class="music-card" id="music-card" aria-label="Favorite Track Player">
+        <div class="music-main">
+          <div class="vinyl-stage" aria-hidden="true">
+            <div class="vinyl-disc" id="vinyl-disc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label"><span>HOME</span></div>
+              <div class="vinyl-spindle"></div>
+            </div>
+            <svg class="vinyl-tonearm" id="vinyl-tonearm" viewBox="0 0 48 64" width="38" height="50" fill="none">
+              <circle cx="34" cy="10" r="6" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M34 10L24 44L17 52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="13" y="49" width="6" height="8" rx="1.5" transform="rotate(35 16 53)" fill="var(--accent)"/>
+            </svg>
+          </div>
+
+          <div class="music-info">
+            <div class="music-kicker-row">
+              <span class="live-dot green" aria-hidden="true"></span>
+              <span class="mono-kicker" id="music-status-label">NOW PLAYING · FAVORITE</span>
+            </div>
+            <div class="music-title-row">
+              <div>
+                <h2 class="music-title">HOME</h2>
+                <p class="music-artist">Jokhay, Umair, Talha Anjum, Talhah Yunus · <em>DESIGNERR</em></p>
+              </div>
+              <div class="music-controls">
+                <button type="button" class="ctrl-btn" id="music-restart-btn" title="Restart">⏮</button>
+                <button type="button" class="ctrl-play-btn" id="music-play-btn" aria-label="Play HOME" aria-pressed="false">
+                  <span id="play-icon">▶</span>
+                </button>
+                <button type="button" class="ctrl-btn" id="music-spotify-toggle" title="Toggle Spotify Bar">
+                  Hide Bar
+                </button>
+              </div>
+            </div>
+
+            <div class="seek-row">
+              <span class="mono-time" id="music-current-time">00:00</span>
+              <input type="range" id="music-seek" class="music-seek" min="0" max="100" value="0" aria-label="Track progress" />
+              <span class="mono-time" id="music-duration">00:30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotify-embed-wrap" id="spotify-embed-wrap">
+          <div id="spotify-embed-slot"></div>
+        </div>
+        <audio id="local-audio" preload="none"></audio>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <p class="footer-quote">“Security through understanding; power through creation.”</p>
+        <div class="footer-visitor-pill">
+          <span class="live-dot green" aria-hidden="true"></span>
+          <span>Visitor #<strong id="footer-visitor-count">--</strong></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jatin Shete (@jat9nn)</span>
+        <div class="footer-mini-links">
+          <a href="stats.html" class="text-link">Stats</a>
+          <a href="books.html" class="text-link">Books</a>
+          <a href="projects.html" class="text-link">Projects</a>
+          <a href="contact.html" class="text-link">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

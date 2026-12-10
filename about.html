@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Jatin Shete (@jat9nn)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="about">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand" aria-label="Jatin Shete Home">
+        <span class="brand-hex" aria-hidden="true">JS</span>
+        <span class="brand-text">
+          <strong>Jatin Shete</strong>
+          <small>@jat9nn</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-nav="home">Home</a>
+        <a href="about.html" class="nav-link active" data-nav="about">About</a>
+        <a href="stats.html" class="nav-link" data-nav="stats">Stats</a>
+        <a href="utilities.html" class="nav-link" data-nav="utilities">Utilities</a>
+        <a href="books.html" class="nav-link" data-nav="books">Books</a>
+        <a href="certificates.html" class="nav-link" data-nav="certificates">Certificates</a>
+        <a href="projects.html" class="nav-link" data-nav="projects">Projects</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="cmd-open-btn" aria-label="Open Command Palette">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="stats.html" class="mobile-link">Stats</a>
+      <a href="utilities.html" class="mobile-link">Utilities</a>
+      <a href="books.html" class="mobile-link">Books</a>
+      <a href="certificates.html" class="mobile-link">Certificates</a>
+      <a href="projects.html" class="mobile-link">Projects</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main class="page-frame">
+    <span class="rail-crosshair top-left" aria-hidden="true">+</span>
+    <span class="rail-crosshair top-right" aria-hidden="true">+</span>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="mono-kicker">01 // IDENTITY &amp; MINDSET</span>
+        <h1 class="section-title page-h1">About Me</h1>
+      </div>
+
+      <div class="about-copy">
+        <p>
+          I am a B.Tech Computer Science and Engineering student at <strong>Symbiosis Institute of Technology (SIT), Nagpur</strong> with a deep curiosity for how digital systems operate under the hood. Driven by problem-solving, I bridge creative software engineering with analytical security fundamentals.
+        </p>
+        <p>
+          Whether writing clean procedural logic in C, crafting accessible web interfaces with HTML &amp; CSS, or deciphering vulnerability vectors and secure networking concepts, my goal is to build software that is both clear and resilient.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="card">
+          <span class="card-index">PILLAR 01</span>
+          <h3>Software Development</h3>
+          <p>
+            Clean syntax, foundational data structures, algorithmic thinking, and modular architecture built to scale reliably.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-index">PILLAR 02</span>
+          <h3>Cybersecurity Mindset</h3>
+          <p>
+            Approaching engineering through a security-first lens: threat models, authentication integrity, network protocols, and defensive coding.
+          </p>
+        </article>
+      </div>
+
+      <article class="card system-card">
+        <div class="card-top">
+          <span class="mono-kicker">IDENTITY_PROFILE.JSON</span>
+          <span class="badge-live active-live">ENROLLED &amp; ACTIVE</span>
+        </div>
+        <div class="kv-grid">
+          <div><span class="mono-kicker">DEGREE</span><p>B.Tech in Computer Science &amp; Engineering</p></div>
+          <div><span class="mono-kicker">INSTITUTE</span><p>Symbiosis Institute of Technology, Nagpur</p></div>
+          <div><span class="mono-kicker">LOCATION</span><p>Nagpur, Maharashtra, India (21.1458° N, 79.0882° E)</p></div>
+          <div><span class="mono-kicker">MINDSET</span><p>Build, Break, Secure, Optimize</p></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <p class="footer-quote">“Security through understanding; power through creation.”</p>
+        <div class="footer-visitor-pill">
+          <span class="live-dot green" aria-hidden="true"></span>
+          <span>Visitor #<strong id="footer-visitor-count">--</strong></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jatin Shete (@jat9nn)</span>
+        <a href="contact.html" class="text-link">Get in touch →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

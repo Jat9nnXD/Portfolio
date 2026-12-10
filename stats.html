@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats — Jatin Shete (@jat9nn)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="stats">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand" aria-label="Jatin Shete Home">
+        <span class="brand-hex" aria-hidden="true">JS</span>
+        <span class="brand-text">
+          <strong>Jatin Shete</strong>
+          <small>@jat9nn</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-nav="home">Home</a>
+        <a href="about.html" class="nav-link" data-nav="about">About</a>
+        <a href="stats.html" class="nav-link active" data-nav="stats">Stats</a>
+        <a href="utilities.html" class="nav-link" data-nav="utilities">Utilities</a>
+        <a href="books.html" class="nav-link" data-nav="books">Books</a>
+        <a href="certificates.html" class="nav-link" data-nav="certificates">Certificates</a>
+        <a href="projects.html" class="nav-link" data-nav="projects">Projects</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="cmd-open-btn" aria-label="Open Command Palette">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="about.html" class="mobile-link">About</a>
+      <a href="stats.html" class="mobile-link">Stats</a>
+      <a href="utilities.html" class="mobile-link">Utilities</a>
+      <a href="books.html" class="mobile-link">Books</a>
+      <a href="certificates.html" class="mobile-link">Certificates</a>
+      <a href="projects.html" class="mobile-link">Projects</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main class="page-frame">
+    <span class="rail-crosshair top-left" aria-hidden="true">+</span>
+    <span class="rail-crosshair top-right" aria-hidden="true">+</span>
+
+    <section class="section">
+      <div class="section-head row-between">
+        <div>
+          <span class="mono-kicker">02 // LIVE SIGNALS &amp; TELEMETRY</span>
+          <h1 class="section-title page-h1">Stats &amp; Live Feeds</h1>
+          <div class="status-line stats-live-row">
+            <span class="live-dot" id="stats-status-dot" aria-hidden="true"></span>
+            <span id="stats-live-status">Checking IST schedule...</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" id="sync-all-btn">↻ Sync Live</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="card stat-card">
+          <div class="card-top">
+            <span class="mono-kicker">VISITORS</span>
+            <span class="badge-live" id="visitor-badge">SESSION</span>
+          </div>
+          <div class="stat-value" id="visitor-count">--</div>
+          <p class="card-muted" id="visitor-note">Tracking visits cleanly</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="card-top">
+            <span class="mono-kicker">GITHUB · @JAT9NNXD</span>
+            <span class="badge-live" id="gh-badge">LIVE API</span>
+          </div>
+          <div class="stat-value" id="gh-repos-count">-- repos</div>
+          <p class="card-muted" id="gh-latest-event">Connecting to GitHub API...</p>
+        </article>
+
+        <article class="card stat-card">
+          <div class="card-top">
+            <span class="mono-kicker">COMMUNITY</span>
+            <span class="badge-live" id="gh-follow-badge">GITHUB</span>
+          </div>
+          <div class="stat-value" id="gh-followers">-- followers</div>
+          <p class="card-muted" id="gh-following">-- following · public profile</p>
+        </article>
+      </div>
+
+      <article class="card heatmap-card">
+        <div class="card-top">
+          <div>
+            <span class="mono-kicker">GITHUB ACTIVITY</span>
+            <h2 class="card-sub-heading" id="gh-contrib-summary">Loading contribution graph...</h2>
+          </div>
+          <a href="https://github.com/Jat9nnXD" target="_blank" rel="noopener noreferrer" class="text-link">
+            @Jat9nnXD ↗
+          </a>
+        </div>
+        <div class="heatmap-scroll">
+          <div class="heatmap-grid" id="gh-heatmap" aria-label="GitHub contribution heatmap"></div>
+        </div>
+      </article>
+
+      <div class="signals-pair">
+        <article class="card">
+          <div class="card-top">
+            <span class="mono-kicker">X · @JATINSHETEXD</span>
+            <span class="badge-live" id="x-badge">CONFIG</span>
+          </div>
+          <p class="signal-copy" id="x-copy">Loading X update...</p>
+          <div class="card-foot">
+            <span class="mono-time" id="x-date">—</span>
+            <a href="https://x.com/JatinSheteXD" target="_blank" rel="noopener noreferrer" class="text-link">Open X ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="mono-kicker">LINKEDIN · IN/JATINSHETE</span>
+            <span class="badge-live" id="li-badge">CONFIG</span>
+          </div>
+          <div id="li-embed-container" hidden></div>
+          <p class="signal-copy" id="li-copy">Loading LinkedIn update...</p>
+          <div class="card-foot">
+            <span class="mono-time" id="li-date">—</span>
+            <a href="https://www.linkedin.com/in/jatinshete/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <p class="footer-quote">“Security through understanding; power through creation.”</p>
+        <div class="footer-visitor-pill">
+          <span class="live-dot green" aria-hidden="true"></span>
+          <span>Visitor #<strong id="footer-visitor-count">--</strong></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jatin Shete (@jat9nn)</span>
+        <a href="index.html" class="text-link">← Back to Hero</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
