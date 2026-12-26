@@ -560,9 +560,10 @@
     });
   }
 
-  /* ---------- Utilities Category Filter ---------- */
+  /* ---------- Utilities Category Filter + Interactive Synth ---------- */
   const filterTabs = document.querySelectorAll(".filter-tab");
   const filterItems = document.querySelectorAll(".utility-card, .stack-pill");
+  const stackGroups = document.querySelectorAll(".stack-group");
   if (filterTabs.length && filterItems.length) {
     filterTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -571,7 +572,80 @@
         filterItems.forEach((item) => {
           item.hidden = cat !== "all" && item.dataset.category !== cat;
         });
+        stackGroups.forEach((group) => {
+          group.hidden = cat !== "all" && group.dataset.group !== cat;
+        });
       });
+    });
+  }
+
+  const interactivePills = document.querySelectorAll("button.stack-pill");
+  if (interactivePills.length) {
+    const soundBtn = document.getElementById("stack-sound-toggle");
+    const inspector = document.getElementById("stack-inspector");
+    const inspDot = document.getElementById("inspector-dot");
+    const inspName = document.getElementById("inspector-name");
+    const inspNote = document.getElementById("inspector-note");
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playChime(freq) {
+      if (!soundEnabled || !freq) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch {
+        // Ignore blocked autoplay
+      }
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+        const label = soundBtn.querySelector("span");
+        if (label) label.textContent = soundEnabled ? "Sound On" : "Muted";
+      });
+    }
+
+    function activatePill(pill, withSound) {
+      const accent = pill.dataset.accent || "#f4f4f5";
+      const name = pill.querySelector("span")?.textContent || pill.textContent.trim();
+      const note = pill.dataset.note || "";
+      const freq = Number(pill.dataset.freq || 440);
+
+      interactivePills.forEach((p) => p.classList.toggle("is-active", p === pill));
+      if (inspDot) {
+        inspDot.style.backgroundColor = accent;
+        inspDot.style.boxShadow = `0 0 10px ${accent}`;
+      }
+      if (inspName) inspName.textContent = name;
+      if (inspNote) inspNote.textContent = note;
+      if (inspector) inspector.style.borderColor = accent;
+      if (withSound) playChime(freq);
+    }
+
+    interactivePills.forEach((pill) => {
+      const accent = pill.dataset.accent;
+      if (accent) pill.style.setProperty("--pill-accent", accent);
+      pill.addEventListener("mouseenter", () => activatePill(pill, true));
+      pill.addEventListener("focus", () => activatePill(pill, false));
+      pill.addEventListener("click", () => activatePill(pill, true));
     });
   }
 
