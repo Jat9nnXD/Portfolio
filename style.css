@@ -1185,6 +1185,12 @@ html[data-theme="light"] .icon-btn.snow-on {
   margin-top: 0.45rem;
 }
 
+.about-projects-list {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
