@@ -89,32 +89,27 @@ window.PORTFOLIO_CONFIG = {
   featuredProjects: [
     {
       name: "Care Circle",
-      kicker: "HEALTHCARE · VOICE-FIRST AI",
-      badge: "LIVE API + APK",
-      badgeActive: true,
+      subtitle: "Voice-first AI caregiving companion.",
+      status: "Live",
       description:
-        "AI-powered, voice-first personal healthcare and caregiving app for senior citizens, families, and caregivers. Supports English, Hindi, and Hinglish voice replies, Gemini function calling for medicines and Emergency SOS, family pairing codes, and real-time SSE sync.",
-      tags: ["React", "Vite", "Capacitor", "FastAPI", "Supabase", "Gemini AI", "gTTS"],
+        "Personal healthcare app for senior citizens, families, and caregivers with multilingual Gemini voice actions, real-time SSE alerts, and Emergency SOS.",
+      tags: ["React", "FastAPI", "Supabase"],
+      image: "assets/care-circle-preview.png",
+      gradient: "emerald",
+      liveUrl: "https://the-care-circle.onrender.com",
       githubUrl: "https://github.com/Jat9nnXD/The-care-circle",
-      links: [
-        { label: "GitHub", url: "https://github.com/Jat9nnXD/The-care-circle", primary: true },
-        { label: "Android APK", url: "https://github.com/Jat9nnXD/The-care-circle/releases/latest" },
-        { label: "Live API", url: "https://the-care-circle.onrender.com" },
-      ],
     },
     {
       name: "JEE That Easylearns",
-      kicker: "EDTECH · CBT PRACTICE PLATFORM",
-      badge: "LIVE",
-      badgeActive: true,
+      subtitle: "Free CBT practice platform for JEE Main.",
+      status: "Live",
       description:
-        "Independent, free Computer-Based Test (CBT) practice platform for JEE Main Paper 1 (B.E./B.Tech.) aspirants. Built with strict TypeScript, server-side attempt lifecycle, atomic PL/pgSQL scoring RPCs, RLS, KaTeX math rendering, and Edge Functions.",
-      tags: ["React 19", "TypeScript", "Vite", "Supabase", "PL/pgSQL", "KaTeX", "Edge Functions"],
+        "Distraction-free Computer-Based Test simulator with KaTeX math rendering, 5-state question palette, and server-verified atomic scoring RPCs.",
+      tags: ["React 19", "TypeScript", "Supabase"],
+      image: "assets/easylearns-preview.png",
+      gradient: "blue",
+      liveUrl: "https://easylearns.vercel.app",
       githubUrl: "https://github.com/Jat9nnXD/Project_JEE2027",
-      links: [
-        { label: "Live Site", url: "https://easylearns.vercel.app", primary: true },
-        { label: "GitHub", url: "https://github.com/Jat9nnXD/Project_JEE2027" },
-      ],
     },
   ],
 };

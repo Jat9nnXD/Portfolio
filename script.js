@@ -686,65 +686,89 @@
   const EXT_ARROW_SVG =
     '<svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg>';
 
+  const GLOBE_ICON_SVG =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+  const GH_ICON_SVG =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>';
+
   function renderFeaturedProjects(items) {
     if (!projectsGridEl || !Array.isArray(items) || items.length === 0) return false;
     projectsGridEl.innerHTML = "";
 
     for (const proj of items) {
       const card = document.createElement("article");
-      card.className = "card project-card";
+      card.className = "showcase-card";
 
-      const top = document.createElement("div");
-      top.className = "card-top";
-      const kicker = document.createElement("span");
-      kicker.className = "mono-kicker";
-      kicker.textContent = proj.kicker || "PROJECT";
-      const badge = document.createElement("span");
-      badge.className = proj.badgeActive ? "badge-live active-live" : "badge-live";
-      badge.textContent = proj.badge || "PUBLIC REPO";
-      top.append(kicker, badge);
+      const media = document.createElement("a");
+      media.className = `showcase-media grad-${proj.gradient || "blue"}`;
+      media.href = proj.liveUrl || proj.githubUrl || "#";
+      media.target = "_blank";
+      media.rel = "noopener noreferrer";
+      if (proj.image) {
+        const img = document.createElement("img");
+        img.src = proj.image;
+        img.alt = `${proj.name} preview`;
+        img.loading = "lazy";
+        media.appendChild(img);
+      }
 
+      const body = document.createElement("div");
+      body.className = "showcase-body";
+
+      const head = document.createElement("div");
+      head.className = "showcase-head";
       const h3 = document.createElement("h3");
-      const titleLink = document.createElement("a");
-      titleLink.href = proj.githubUrl || proj.links?.[0]?.url || "#";
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
-      titleLink.textContent = proj.name;
-      titleLink.insertAdjacentHTML("beforeend", EXT_ARROW_SVG);
-      h3.appendChild(titleLink);
+      h3.textContent = proj.name;
+      const status = document.createElement("span");
+      status.className = "live-status";
+      status.innerHTML = `<span class="live-dot-sm" aria-hidden="true"></span>${proj.status || "Live"}`;
+      head.append(h3, status);
 
-      const p = document.createElement("p");
-      p.textContent = proj.description || "";
+      const sub = document.createElement("p");
+      sub.className = "showcase-sub";
+      sub.textContent = proj.subtitle || "";
 
-      card.append(top, h3, p);
+      const desc = document.createElement("p");
+      desc.className = "showcase-desc";
+      desc.textContent = proj.description || "";
 
-      if (Array.isArray(proj.tags) && proj.tags.length > 0) {
-        const tagRow = document.createElement("div");
-        tagRow.className = "tag-row";
-        for (const tag of proj.tags) {
-          const span = document.createElement("span");
-          span.textContent = tag;
-          tagRow.appendChild(span);
-        }
-        card.appendChild(tagRow);
+      const foot = document.createElement("div");
+      foot.className = "showcase-foot";
+
+      const tagsWrap = document.createElement("div");
+      tagsWrap.className = "showcase-tags";
+      for (const tag of proj.tags || []) {
+        const span = document.createElement("span");
+        span.textContent = tag;
+        tagsWrap.appendChild(span);
       }
 
-      if (Array.isArray(proj.links) && proj.links.length > 0) {
-        const foot = document.createElement("div");
-        foot.className = "card-foot project-links";
-        for (const item of proj.links) {
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = item.primary ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
-          a.textContent = item.label.replace(/\s*↗\s*$/, "");
-          a.insertAdjacentHTML("beforeend", EXT_ARROW_SVG);
-          foot.appendChild(a);
-        }
-        card.appendChild(foot);
+      const icons = document.createElement("div");
+      icons.className = "showcase-icons";
+      if (proj.liveUrl) {
+        const liveA = document.createElement("a");
+        liveA.href = proj.liveUrl;
+        liveA.target = "_blank";
+        liveA.rel = "noopener noreferrer";
+        liveA.title = "Live Site";
+        liveA.setAttribute("aria-label", `${proj.name} Live`);
+        liveA.innerHTML = GLOBE_ICON_SVG;
+        icons.appendChild(liveA);
+      }
+      if (proj.githubUrl) {
+        const ghA = document.createElement("a");
+        ghA.href = proj.githubUrl;
+        ghA.target = "_blank";
+        ghA.rel = "noopener noreferrer";
+        ghA.title = "GitHub Repository";
+        ghA.setAttribute("aria-label", `${proj.name} GitHub`);
+        ghA.innerHTML = GH_ICON_SVG;
+        icons.appendChild(ghA);
       }
 
+      foot.append(tagsWrap, icons);
+      body.append(head, sub, desc, foot);
+      card.append(media, body);
       projectsGridEl.appendChild(card);
     }
 
