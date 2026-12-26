@@ -2805,3 +2805,54 @@ button.stack-pill.is-active svg {
     display: none;
   }
 }
+
+/* =========================================================
+   Cover-Matched Hover Glow Effects (books.html)
+   ========================================================= */
+
+.shelf-book {
+  --book-accent: var(--ink);
+  position: relative;
+  transition:
+    background-color 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.shelf-book .book-bay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    color-mix(in srgb, var(--book-accent) 26%, transparent) 0%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.26s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shelf-book:hover {
+  background: color-mix(in srgb, var(--book-accent) 6%, var(--shelf-strip-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--book-accent) 65%, transparent);
+}
+
+.shelf-book:hover .book-bay::before {
+  opacity: 1;
+}
+
+.shelf-book:hover .book-face {
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    0 0 22px -2px color-mix(in srgb, var(--book-accent) 52%, transparent);
+}
+
+.shelf-book:hover .book-status-tag {
+  color: var(--book-accent);
+}
+
+.shelf-book:hover .book-meta-title {
+  color: var(--ink);
+}
