@@ -69,13 +69,13 @@
       <!-- Underline Status Tabs -->
       <div class="shelf-tabs" role="tablist" aria-label="Filter books by reading status">
         <button type="button" class="shelf-tab active" data-shelf-filter="all" role="tab" aria-selected="true">
-          All books <span class="shelf-tab-count" id="count-all">6</span>
+          All books <span class="shelf-tab-count" id="count-all">7</span>
         </button>
         <button type="button" class="shelf-tab" data-shelf-filter="read" role="tab" aria-selected="false">
           Read <span class="shelf-tab-count" id="count-read">6</span>
         </button>
         <button type="button" class="shelf-tab" data-shelf-filter="reading" role="tab" aria-selected="false">
-          Reading <span class="shelf-tab-count" id="count-reading">0</span>
+          Reading <span class="shelf-tab-count" id="count-reading">1</span>
         </button>
         <button type="button" class="shelf-tab" data-shelf-filter="want" role="tab" aria-selected="false">
           Want to Read <span class="shelf-tab-count" id="count-want">0</span>
@@ -91,13 +91,52 @@
         </div>
 
         <div class="shelf-banner-count">
-          <strong id="shelf-active-count">6</strong>
+          <strong id="shelf-active-count">7</strong>
           <span id="shelf-active-label">VOLUMES · ALL BOOKS</span>
         </div>
       </div>
 
       <!-- 3D Bookshelf Grid -->
       <div class="lamplit-shelf" id="lamplit-shelf">
+        <!-- Book 0: Can We Be Strangers Again? (Currently Reading) -->
+        <a
+          class="shelf-book"
+          data-status="reading"
+          style="--book-accent: #99e6df;"
+          href="https://www.google.com/search?q=Can+We+Be+Strangers+Again+Shrijeet+Shandilya+book"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="book-bay">
+            <div class="book-3d">
+              <div class="book-face">
+                <img
+                  src="assets/cover-strangers-again.png"
+                  alt="Can We Be Strangers Again? book cover"
+                  loading="lazy"
+                  onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+                />
+                <div class="book-fallback tone-sage" hidden>
+                  <span class="bf-kicker">READING</span>
+                  <strong class="bf-title">Can We Be Strangers Again?</strong>
+                  <span class="bf-author">Shrijeet Shandilya</span>
+                </div>
+              </div>
+              <span class="book-pages" aria-hidden="true"></span>
+            </div>
+            <span class="book-shadow" aria-hidden="true"></span>
+            <span class="shelf-ledge" aria-hidden="true"></span>
+          </div>
+          <div class="book-meta">
+            <span class="book-meta-author">SHRIJEET SHANDILYA</span>
+            <strong class="book-meta-title">Can We Be Strangers Again?</strong>
+            <div class="book-meta-foot">
+              <span class="book-status-tag">Currently reading</span>
+              <span>232 pp.</span>
+            </div>
+          </div>
+        </a>
+
         <!-- Book 1: Ikigai -->
         <a
           class="shelf-book"
