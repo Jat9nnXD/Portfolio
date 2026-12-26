@@ -1039,6 +1039,13 @@ html[data-theme="light"] .icon-btn.snow-on {
   gap: 0.5rem;
 }
 
+.card-top .mono-kicker {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .card-foot {
   margin-top: 0.9rem;
   display: flex;
@@ -1048,9 +1055,14 @@ html[data-theme="light"] .icon-btn.snow-on {
 }
 
 .badge-live {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1.25;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  padding: 0.14rem 0.45rem;
+  padding: 0.18rem 0.52rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-2);
