@@ -1173,6 +1173,18 @@ html[data-theme="light"] .icon-btn.snow-on {
   margin-top: 0.45rem;
 }
 
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-links {
+  margin-top: auto;
+  padding-top: 1rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
 /* Contact */
 .contact-copy {
   margin: 0.75rem 0 1rem !important;

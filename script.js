@@ -676,6 +676,69 @@
     ghHeatmapEl.appendChild(fragment);
   }
 
+  function renderFeaturedProjects(items) {
+    if (!projectsGridEl || !Array.isArray(items) || items.length === 0) return false;
+    projectsGridEl.innerHTML = "";
+
+    for (const proj of items) {
+      const card = document.createElement("article");
+      card.className = "card project-card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+      const kicker = document.createElement("span");
+      kicker.className = "mono-kicker";
+      kicker.textContent = proj.kicker || "PROJECT";
+      const badge = document.createElement("span");
+      badge.className = proj.badgeActive ? "badge-live active-live" : "badge-live";
+      badge.textContent = proj.badge || "PUBLIC REPO";
+      top.append(kicker, badge);
+
+      const h3 = document.createElement("h3");
+      const titleLink = document.createElement("a");
+      titleLink.href = proj.githubUrl || proj.links?.[0]?.url || "#";
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.textContent = `${proj.name} ↗`;
+      h3.appendChild(titleLink);
+
+      const p = document.createElement("p");
+      p.textContent = proj.description || "";
+
+      card.append(top, h3, p);
+
+      if (Array.isArray(proj.tags) && proj.tags.length > 0) {
+        const tagRow = document.createElement("div");
+        tagRow.className = "tag-row";
+        for (const tag of proj.tags) {
+          const span = document.createElement("span");
+          span.textContent = tag;
+          tagRow.appendChild(span);
+        }
+        card.appendChild(tagRow);
+      }
+
+      if (Array.isArray(proj.links) && proj.links.length > 0) {
+        const foot = document.createElement("div");
+        foot.className = "card-foot project-links";
+        for (const item of proj.links) {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = item.primary ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+          a.textContent = item.label;
+          foot.appendChild(a);
+        }
+        card.appendChild(foot);
+      }
+
+      projectsGridEl.appendChild(card);
+    }
+
+    return true;
+  }
+
   function renderProjects(repos, user) {
     if (!projectsGridEl) return;
     projectsGridEl.innerHTML = "";
@@ -725,8 +788,15 @@
   }
 
   async function syncGitHub(forceRefresh = false) {
+    const hasFeaturedProjects =
+      Array.isArray(cfg.featuredProjects) && cfg.featuredProjects.length > 0;
     const needsGhStats = Boolean(ghReposCountEl || ghHeatmapEl);
-    const needsProjects = Boolean(projectsGridEl);
+    const needsProjects = Boolean(projectsGridEl) && !hasFeaturedProjects;
+
+    if (projectsGridEl && hasFeaturedProjects) {
+      renderFeaturedProjects(cfg.featuredProjects);
+    }
+
     if (!needsGhStats && !needsProjects) return;
 
     const user = cfg.profile?.githubUser || "Jat9nnXD";
