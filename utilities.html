@@ -41,10 +41,10 @@
           <kbd>⌘K</kbd>
         </button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
-          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
         </button>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-          ☰
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/></svg>
         </button>
       </div>
     </div>
@@ -68,61 +68,98 @@
     <section class="section">
       <div class="section-head row-between">
         <div>
-          <span class="mono-kicker">03 // TECHNICAL ARSENAL</span>
+          <span class="mono-kicker">03 // STACK &amp; TOOLKIT</span>
           <h1 class="section-title page-h1">Utilities &amp; Stack</h1>
         </div>
-        <div class="filter-tabs" role="tablist" aria-label="Filter stack by category">
+        <div class="filter-tabs" role="tablist" aria-label="Filter stack and tools by category">
           <button type="button" class="filter-tab active" data-filter="all">All</button>
-          <button type="button" class="filter-tab" data-filter="web">Web</button>
-          <button type="button" class="filter-tab" data-filter="systems">Systems</button>
-          <button type="button" class="filter-tab" data-filter="security">Security</button>
-          <button type="button" class="filter-tab" data-filter="tooling">Tooling</button>
+          <button type="button" class="filter-tab" data-filter="stack">Stack</button>
+          <button type="button" class="filter-tab" data-filter="tools">Tools</button>
+          <button type="button" class="filter-tab" data-filter="cloud">Cloud</button>
+          <button type="button" class="filter-tab" data-filter="ai">AI &amp; Notes</button>
         </div>
       </div>
 
-      <div class="utilities-grid" id="utilities-grid">
-        <article class="card utility-card" data-category="web">
-          <span class="card-index">FOUNDATIONAL WEB</span>
-          <h3>HTML5</h3>
-          <p>Semantic document structure, ARIA accessibility, clean DOM hierarchy, and SEO foundations.</p>
-          <div class="tag-row"><span>Semantic Web</span><span>ARIA</span></div>
-        </article>
+      <div class="stack-pill-grid" id="stack-pill-grid">
+        <span class="stack-pill" data-category="stack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z"/><path d="M8.5 8h7l-.4 4H9l.3 3.5L12 16.5l2.7-1 .2-2"/></svg>
+          HTML
+        </span>
 
-        <article class="card utility-card" data-category="web">
-          <span class="card-index">STYLING &amp; LAYOUT</span>
-          <h3>CSS3 / Grid</h3>
-          <p>Responsive Grid and Flexbox layouts, custom CSS variables, fluid typography, and motion.</p>
-          <div class="tag-row"><span>Grid / Flex</span><span>Design Systems</span></div>
-        </article>
+        <span class="stack-pill" data-category="stack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z"/><path d="M8 8.5h8l-.6 3.5H9.5l-.3 2.8 2.8 1 2.8-1 .2-1.8"/></svg>
+          CSS
+        </span>
 
-        <article class="card utility-card" data-category="systems">
-          <span class="card-index">SYSTEMS CORE</span>
-          <h3>C Programming</h3>
-          <p>Procedural logic, pointers, manual memory allocation, data structures, and machine execution.</p>
-          <div class="tag-row"><span>Pointers</span><span>Memory</span></div>
-        </article>
+        <span class="stack-pill" data-category="stack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 8.5a6.5 6.5 0 1 0 0 7"/><rect x="3" y="3" width="18" height="18" rx="4" opacity="0.35"/></svg>
+          C Programming
+        </span>
 
-        <article class="card utility-card" data-category="tooling">
-          <span class="card-index">VERSION CONTROL</span>
-          <h3>Git &amp; GitHub</h3>
-          <p>Branching workflows, commit hygiene, pull requests, and repository architecture.</p>
-          <div class="tag-row"><span>Branching</span><span>Workflows</span></div>
-        </article>
+        <span class="stack-pill" data-category="stack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2c0 4-6 3.8-12 7.6"/></svg>
+          Git &amp; GitHub
+        </span>
 
-        <article class="card utility-card" data-category="systems">
-          <span class="card-index">ENGINEERING DISCIPLINE</span>
-          <h3>Software Development</h3>
-          <p>Problem decomposition, modular architecture, debugging workflows, and algorithmic thinking.</p>
-          <div class="tag-row"><span>Algorithms</span><span>Modularity</span></div>
-        </article>
+        <span class="stack-pill" data-category="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5L21 5.7v12.6l-4.5 2.2-10-8.5 10-8.5z"/><path d="M3 8.5l3.5 3.5L3 15.5"/></svg>
+          VS Code
+        </span>
 
-        <article class="card utility-card" data-category="security">
-          <span class="card-index">DEFENSIVE SCIENCE</span>
-          <h3>Cybersecurity</h3>
-          <p>Network protocols, threat models, foundational cryptography, and secure coding practices.</p>
-          <div class="tag-row"><span>Networking</span><span>Hardening</span></div>
-        </article>
+        <span class="stack-pill" data-category="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 16-4-2-4-8-4 8-4 2 8-16z"/></svg>
+          Antigravity
+        </span>
+
+        <span class="stack-pill" data-category="cloud">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l9 15H3L12 4z"/></svg>
+          Vercel
+        </span>
+
+        <span class="stack-pill" data-category="cloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-6l0-6z"/></svg>
+          Supabase
+        </span>
+
+        <span class="stack-pill" data-category="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+          Brave
+        </span>
+
+        <span class="stack-pill" data-category="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 8.6h8.2M9.1 13.7L5 6.5M14.9 13.7L10.8 20.8"/></svg>
+          Chrome
+        </span>
+
+        <span class="stack-pill" data-category="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 3.5 2 4 4 0 0 1 3.5 4.8A4 4 0 0 1 17 17a4 4 0 0 1-5 3.5A4 4 0 0 1 7 17a4 4 0 0 1-2-7.2A4 4 0 0 1 8.5 5 4 4 0 0 1 12 3z"/></svg>
+          ChatGPT
+        </span>
+
+        <span class="stack-pill" data-category="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>
+          Claude
+        </span>
+
+        <span class="stack-pill" data-category="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C12.8 8 16 11.2 21.5 12 16 12.8 12.8 16 12 21.5 11.2 16 8 12.8 2.5 12 8 11.2 11.2 8 12 2.5z"/></svg>
+          Gemini
+        </span>
+
+        <span class="stack-pill" data-category="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9 16V8l6 8V8"/></svg>
+          Notion
+        </span>
+
+        <span class="stack-pill" data-category="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6 4.5-2 10.5L12 21l-5.5-4L6 8 12 3z"/><path d="M12 3l-1 18M6 8l12-.5"/></svg>
+          Obsidian
+        </span>
       </div>
+
+      <p class="stack-note">
+        First-year CSE toolkit — keeping it focused on core foundations (<strong>C</strong>, <strong>HTML</strong>, <strong>CSS</strong>, <strong>Git &amp; GitHub</strong>) and the daily tools I actually ship and learn with.
+      </p>
     </section>
 
     <footer class="site-footer">

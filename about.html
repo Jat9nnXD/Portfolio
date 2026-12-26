@@ -41,10 +41,10 @@
           <kbd>⌘K</kbd>
         </button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
-          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
         </button>
         <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-          ☰
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/></svg>
         </button>
       </div>
     </div>
@@ -71,76 +71,53 @@
         <h1 class="section-title page-h1">About Me</h1>
       </div>
 
-      <div class="about-copy">
-        <p>
-          I'm Jatin Shete, a first-year B.Tech Computer Science and Engineering student at <strong>Symbiosis Institute of Technology (SIT), Nagpur</strong>. I'm interested in understanding how software and digital systems work — and how to build them with security in mind.
-        </p>
-        <p>
-          I'm currently strengthening my foundations in <strong>C programming, HTML, and CSS</strong>, while exploring <strong>cybersecurity, software development, and artificial intelligence</strong>. I enjoy turning ideas into practical projects, learning by building, and improving the way people interact with technology.
-        </p>
-        <p>
-          My long-term goal is to become a <strong>cybersecurity expert</strong> and, alongside that journey, build useful startups and technology products.
-        </p>
+      <ul class="editorial-list">
+        <li>
+          I'm Jatin Shete, a first-year B.Tech Computer Science and Engineering student at <strong>Symbiosis Institute of Technology (SIT), Nagpur</strong> — interested in how software and digital systems work, and how to build them with security in mind.
+        </li>
+        <li>
+          Currently strengthening foundations in <strong>C programming, HTML, and CSS</strong>, while exploring <strong>cybersecurity, software development, and artificial intelligence</strong> through hands-on builds.
+        </li>
+        <li>
+          Long-term goal: become a <strong>cybersecurity expert</strong> and, alongside that journey, build useful startups and technology products.
+        </li>
+        <li>
+          <strong>Software Development</strong> — writing clear code, understanding how applications work, and crafting interfaces that are useful and accessible.
+        </li>
+        <li>
+          <strong>Cybersecurity Mindset</strong> — studying vulnerabilities, secure systems, networking, and protecting digital products with strong fundamentals first.
+        </li>
+        <li>
+          Outside development, I enjoy playing online games, listening to <strong>Talha Anjum</strong>, and watching the Harry Potter films. <strong>Mathematics</strong> is my favourite subject.
+        </li>
+      </ul>
+    </section>
+
+    <div class="hatch-band" aria-hidden="true"></div>
+
+    <section class="section">
+      <div class="section-head row-between">
+        <div>
+          <span class="mono-kicker">CURRENT PROFILE</span>
+          <h2 class="section-title">Snapshot</h2>
+        </div>
+        <span class="badge-live active-live">FIRST YEAR</span>
       </div>
 
-      <div class="pillars-grid">
-        <article class="card">
-          <span class="card-index">PILLAR 01</span>
-          <h3>Software Development</h3>
-          <p>
-            I'm developing my programming fundamentals and web development skills through hands-on projects. I'm interested in writing clear code, understanding how applications work, and creating interfaces that are useful and accessible.
-          </p>
-        </article>
-        <article class="card">
-          <span class="card-index">PILLAR 02</span>
-          <h3>Cybersecurity Mindset</h3>
-          <p>
-            Cybersecurity is a field I'm actively working towards. I'm interested in understanding vulnerabilities, secure systems, networking, and the principles behind protecting digital products. I'm focused on building strong fundamentals before making bigger claims about my expertise.
-          </p>
-        </article>
+      <div class="editorial-meta-grid">
+        <div class="editorial-meta-item"><span class="mono-kicker">DEGREE</span><p>B.Tech in Computer Science &amp; Engineering</p></div>
+        <div class="editorial-meta-item"><span class="mono-kicker">INSTITUTE</span><p>Symbiosis Institute of Technology, Nagpur</p></div>
+        <div class="editorial-meta-item"><span class="mono-kicker">ACADEMIC STAGE</span><p>First year</p></div>
+        <div class="editorial-meta-item"><span class="mono-kicker">FOUNDATIONS</span><p>C, HTML, CSS, GitHub</p></div>
+        <div class="editorial-meta-item"><span class="mono-kicker">INTERESTS</span><p>Cybersecurity, software development, AI</p></div>
+        <div class="editorial-meta-item"><span class="mono-kicker">DIRECTION</span><p>Cybersecurity professional &amp; startup founder</p></div>
       </div>
 
-      <article class="card system-card">
-        <div class="card-top">
-          <span class="mono-kicker">CURRENT_PROFILE.JSON</span>
-          <span class="badge-live active-live">FIRST YEAR</span>
-        </div>
-        <div class="kv-grid">
-          <div><span class="mono-kicker">DEGREE</span><p>B.Tech in Computer Science and Engineering</p></div>
-          <div><span class="mono-kicker">INSTITUTE</span><p>Symbiosis Institute of Technology, Nagpur</p></div>
-          <div><span class="mono-kicker">ACADEMIC STAGE</span><p>First year</p></div>
-          <div><span class="mono-kicker">CURRENT FOUNDATIONS</span><p>C, HTML, CSS, GitHub</p></div>
-          <div><span class="mono-kicker">AREAS OF INTEREST</span><p>Cybersecurity, software development, AI</p></div>
-          <div><span class="mono-kicker">LONG-TERM DIRECTION</span><p>Cybersecurity professional and startup founder</p></div>
-          <div><span class="mono-kicker">MINDSET</span><p>Build, Learn, Secure, Improve</p></div>
-        </div>
-      </article>
-
-      <div class="pillars-grid">
-        <article class="card">
-          <div class="card-top">
-            <span class="card-index">SELECTED PROJECTS</span>
-            <a href="projects.html" class="text-link">View all →</a>
-          </div>
-          <div class="about-projects-list">
-            <p>
-              <a href="https://easylearns.vercel.app" target="_blank" rel="noopener noreferrer"><strong>EasyLearns</strong><svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg></a> — A JEE preparation and practice platform.
-            </p>
-            <p>
-              <a href="https://github.com/Jat9nnXD/The-care-circle" target="_blank" rel="noopener noreferrer"><strong>Care Circle</strong><svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg></a> — An AI-assisted concept for supporting elderly care.
-            </p>
-            <p>
-              <a href="index.html"><strong>Personal Portfolio</strong></a> — A space to document my learning, skills, and work.
-            </p>
-          </div>
-        </article>
-        <article class="card">
-          <span class="card-index">BEYOND CODE</span>
-          <h3>Outside Development</h3>
-          <p>
-            Outside development, I enjoy playing online games, listening to Talha Anjum, and watching the Harry Potter films. Mathematics is my favourite subject.
-          </p>
-        </article>
+      <div class="stack-note">
+        <strong>Selected public builds:</strong>
+        <a href="https://easylearns.vercel.app" target="_blank" rel="noopener noreferrer">EasyLearns<svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg></a>,
+        <a href="https://github.com/Jat9nnXD/The-care-circle" target="_blank" rel="noopener noreferrer">Care Circle<svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg></a>, and
+        <a href="index.html">Personal Portfolio</a>.
       </div>
     </section>
 

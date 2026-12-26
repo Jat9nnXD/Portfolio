@@ -62,6 +62,13 @@
   }
 
   /* ---------- Winter Snowfall Overlay + Toggle ---------- */
+  const SNOW_ICON_SVG =
+    '<svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v14M2 9h14M4 4l10 10M14 4L4 14"/></svg>';
+  const SUN_ICON_SVG =
+    '<svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.15 1.15M12.95 12.95l1.15 1.15M14.1 3.9l-1.15 1.15M5.05 12.95L3.9 14.1"/></svg>';
+  const MOON_ICON_SVG =
+    '<svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 10.6A5.8 5.8 0 1 1 7.4 3.5a4.6 4.6 0 0 0 7.1 7.1z"/></svg>';
+
   const snowCanvas = document.createElement("canvas");
   snowCanvas.id = "snow-canvas";
   snowCanvas.setAttribute("aria-hidden", "true");
@@ -75,7 +82,7 @@
     snowBtn.type = "button";
     snowBtn.className = "icon-btn";
     snowBtn.id = "snow-toggle";
-    snowBtn.textContent = "❄";
+    snowBtn.innerHTML = SNOW_ICON_SVG;
     snowBtn.title = "Toggle Winter Snow";
     snowBtn.setAttribute("aria-label", "Toggle Winter Snow");
     navActions.insertBefore(snowBtn, themeToggleEl || null);
@@ -246,7 +253,7 @@
   function applyTheme(theme) {
     const isLight = theme === "light";
     root.setAttribute("data-theme", theme);
-    if (themeIcon) themeIcon.textContent = isLight ? "☾" : "☀";
+    if (themeIcon) themeIcon.innerHTML = isLight ? MOON_ICON_SVG : SUN_ICON_SVG;
     if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isLight));
     try {
       localStorage.setItem("jat9nn-portfolio-theme", theme);
@@ -555,14 +562,14 @@
 
   /* ---------- Utilities Category Filter ---------- */
   const filterTabs = document.querySelectorAll(".filter-tab");
-  const utilityCards = document.querySelectorAll(".utility-card");
-  if (filterTabs.length && utilityCards.length) {
+  const filterItems = document.querySelectorAll(".utility-card, .stack-pill");
+  if (filterTabs.length && filterItems.length) {
     filterTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const cat = tab.dataset.filter;
         filterTabs.forEach((t) => t.classList.toggle("active", t === tab));
-        utilityCards.forEach((card) => {
-          card.hidden = cat !== "all" && card.dataset.category !== cat;
+        filterItems.forEach((item) => {
+          item.hidden = cat !== "all" && item.dataset.category !== cat;
         });
       });
     });
@@ -970,6 +977,7 @@
     { label: "Projects", hint: "projects.html", run: () => { window.location.href = "projects.html"; } },
     { label: "Contact / Let's Talk", hint: "contact.html", run: () => { window.location.href = "contact.html"; } },
     { label: "Toggle Light / Dark Theme", hint: "Theme", run: () => themeBtn && themeBtn.click() },
+    { label: "Toggle Cat Companion", hint: "Cursor", run: () => { if (typeof window.toggleCatCompanion === "function") { const on = window.toggleCatCompanion(); showToast(on ? "Cat companion on" : "Cat companion off"); } } },
     { label: "Open Terminal", hint: ">_", run: () => openTerminal() },
     { label: "Open GitHub (@Jat9nnXD)", hint: "External", run: () => window.open(cfg.profile.githubUrl, "_blank", "noopener") },
     { label: "Copy Email (jat9nn@gmail.com)", hint: "Clipboard", run: () => copyEmail() },
@@ -1116,5 +1124,13 @@
       )}`;
       showToast("Opening mail client...");
     });
+  }
+  // Auto-load original monochrome cat companion on every page
+  if (!document.getElementById("cat-companion-script")) {
+    const catScript = document.createElement("script");
+    catScript.id = "cat-companion-script";
+    catScript.src = "cat-cursor.js";
+    catScript.defer = true;
+    document.head.appendChild(catScript);
   }
 })();
