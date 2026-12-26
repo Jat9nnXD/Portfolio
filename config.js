@@ -97,9 +97,9 @@ window.PORTFOLIO_CONFIG = {
       tags: ["React", "Vite", "Capacitor", "FastAPI", "Supabase", "Gemini AI", "gTTS"],
       githubUrl: "https://github.com/Jat9nnXD/The-care-circle",
       links: [
-        { label: "GitHub ↗", url: "https://github.com/Jat9nnXD/The-care-circle", primary: true },
-        { label: "Android APK ↗", url: "https://github.com/Jat9nnXD/The-care-circle/releases/latest" },
-        { label: "Live API ↗", url: "https://the-care-circle.onrender.com" },
+        { label: "GitHub", url: "https://github.com/Jat9nnXD/The-care-circle", primary: true },
+        { label: "Android APK", url: "https://github.com/Jat9nnXD/The-care-circle/releases/latest" },
+        { label: "Live API", url: "https://the-care-circle.onrender.com" },
       ],
     },
     {
@@ -112,8 +112,8 @@ window.PORTFOLIO_CONFIG = {
       tags: ["React 19", "TypeScript", "Vite", "Supabase", "PL/pgSQL", "KaTeX", "Edge Functions"],
       githubUrl: "https://github.com/Jat9nnXD/Project_JEE2027",
       links: [
-        { label: "Live Site ↗", url: "https://easylearns.vercel.app", primary: true },
-        { label: "GitHub ↗", url: "https://github.com/Jat9nnXD/Project_JEE2027" },
+        { label: "Live Site", url: "https://easylearns.vercel.app", primary: true },
+        { label: "GitHub", url: "https://github.com/Jat9nnXD/Project_JEE2027" },
       ],
     },
   ],

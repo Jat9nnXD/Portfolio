@@ -676,6 +676,9 @@
     ghHeatmapEl.appendChild(fragment);
   }
 
+  const EXT_ARROW_SVG =
+    '<svg class="ext-arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M4.5 3.5h4v4"/></svg>';
+
   function renderFeaturedProjects(items) {
     if (!projectsGridEl || !Array.isArray(items) || items.length === 0) return false;
     projectsGridEl.innerHTML = "";
@@ -699,7 +702,8 @@
       titleLink.href = proj.githubUrl || proj.links?.[0]?.url || "#";
       titleLink.target = "_blank";
       titleLink.rel = "noopener noreferrer";
-      titleLink.textContent = `${proj.name} ↗`;
+      titleLink.textContent = proj.name;
+      titleLink.insertAdjacentHTML("beforeend", EXT_ARROW_SVG);
       h3.appendChild(titleLink);
 
       const p = document.createElement("p");
@@ -727,7 +731,8 @@
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.className = item.primary ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
-          a.textContent = item.label;
+          a.textContent = item.label.replace(/\s*↗\s*$/, "");
+          a.insertAdjacentHTML("beforeend", EXT_ARROW_SVG);
           foot.appendChild(a);
         }
         card.appendChild(foot);
@@ -776,7 +781,8 @@
       link.href = repo.html_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = `${repo.name} ↗`;
+      link.textContent = repo.name;
+      link.insertAdjacentHTML("beforeend", EXT_ARROW_SVG);
       h3.appendChild(link);
 
       const p = document.createElement("p");

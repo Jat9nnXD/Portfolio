@@ -1178,11 +1178,47 @@ html[data-theme="light"] .icon-btn.snow-on {
   flex-direction: column;
 }
 
-.project-links {
+.project-card h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.project-card .tag-row {
   margin-top: auto;
   padding-top: 1rem;
+}
+
+.project-links {
+  margin-top: 0;
+  padding-top: 0.9rem;
+  gap: 0.5rem;
   justify-content: flex-start;
   flex-wrap: wrap;
+}
+
+.ext-arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  flex-shrink: 0;
+  margin-left: 0.2em;
+  vertical-align: -0.06em;
+  transition: transform 0.16s ease;
+}
+
+.project-card h3 a .ext-arrow {
+  margin-left: 0;
+}
+
+.btn .ext-arrow,
+.text-link .ext-arrow {
+  width: 0.78em;
+  height: 0.78em;
+}
+
+a:hover .ext-arrow {
+  transform: translate(1px, -1px);
 }
 
 /* Contact */
