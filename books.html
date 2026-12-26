@@ -65,7 +65,7 @@
     <span class="rail-crosshair top-left" aria-hidden="true">+</span>
     <span class="rail-crosshair top-right" aria-hidden="true">+</span>
 
-    <section class="section bookshelf-section" id="bookshelf-root" data-lights="on">
+    <section class="section bookshelf-section" id="bookshelf-root">
       <!-- Underline Status Tabs -->
       <div class="shelf-tabs" role="tablist" aria-label="Filter books by reading status">
         <button type="button" class="shelf-tab active" data-shelf-filter="all" role="tab" aria-selected="true">
@@ -82,43 +82,12 @@
         </button>
       </div>
 
-      <!-- Lamplit Collection Banner -->
+      <!-- Collection Banner -->
       <div class="shelf-banner">
-        <!-- 3 Hanging Edison Bulbs -->
-        <div class="shelf-bulbs" aria-hidden="true">
-          <div class="edison-bulb bulb-1">
-            <span class="bulb-cord"></span>
-            <span class="bulb-glow"></span>
-            <svg viewBox="0 0 24 34" width="22" height="31" fill="none">
-              <rect x="8.5" y="0" width="7" height="5" rx="1.2" fill="#3f3a32" stroke="#1f1c18" stroke-width="0.8"/>
-              <path d="M7.5 5h9c1.2 4 3.5 7 3.5 13 0 6.5-3.2 13-8 13s-8-6.5-8-13c0-6 2.3-9 3.5-13z" class="bulb-glass"/>
-              <path d="M10.2 13v9.5a1.8 1.8 0 0 0 3.6 0V13" class="bulb-filament" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="edison-bulb bulb-2">
-            <span class="bulb-cord"></span>
-            <span class="bulb-glow"></span>
-            <svg viewBox="0 0 24 34" width="22" height="31" fill="none">
-              <rect x="8.5" y="0" width="7" height="5" rx="1.2" fill="#3f3a32" stroke="#1f1c18" stroke-width="0.8"/>
-              <path d="M7.5 5h9c1.2 4 3.5 7 3.5 13 0 6.5-3.2 13-8 13s-8-6.5-8-13c0-6 2.3-9 3.5-13z" class="bulb-glass"/>
-              <path d="M10.2 13v9.5a1.8 1.8 0 0 0 3.6 0V13" class="bulb-filament" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="edison-bulb bulb-3">
-            <span class="bulb-cord"></span>
-            <span class="bulb-glow"></span>
-            <svg viewBox="0 0 24 34" width="22" height="31" fill="none">
-              <rect x="8.5" y="0" width="7" height="5" rx="1.2" fill="#3f3a32" stroke="#1f1c18" stroke-width="0.8"/>
-              <path d="M7.5 5h9c1.2 4 3.5 7 3.5 13 0 6.5-3.2 13-8 13s-8-6.5-8-13c0-6 2.3-9 3.5-13z" class="bulb-glass"/>
-              <path d="M10.2 13v9.5a1.8 1.8 0 0 0 3.6 0V13" class="bulb-filament" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-
         <div class="shelf-banner-copy">
           <span class="shelf-eyebrow">— THE PERSONAL COLLECTION</span>
           <h1 class="shelf-headline">A life <em>between covers.</em></h1>
-          <p class="shelf-sub">A quiet corner. A good book. A little warm light.</p>
+          <p class="shelf-sub">A quiet corner. A good book.</p>
         </div>
 
         <div class="shelf-banner-count">
@@ -127,21 +96,7 @@
         </div>
       </div>
 
-      <!-- Lamplit Strip + Reading Lights Toggle -->
-      <div class="shelf-controls">
-        <div class="shelf-collection-tag">
-          <span class="amber-dot" aria-hidden="true"></span>
-          <span>The lamplit collection</span>
-        </div>
-
-        <button type="button" class="lights-toggle" id="reading-lights-toggle" aria-pressed="true">
-          <svg viewBox="0 0 18 18" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.5M9 14.7v1.5M1.8 9h1.5M14.7 9h1.5M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg>
-          <span>Reading lights</span>
-          <span class="lights-switch" aria-hidden="true"><span class="lights-knob"></span></span>
-        </button>
-      </div>
-
-      <!-- 3D Lamplit Bookshelf Grid -->
+      <!-- 3D Bookshelf Grid -->
       <div class="lamplit-shelf" id="lamplit-shelf">
         <!-- Book 1: Ikigai -->
         <a
@@ -152,8 +107,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <img
@@ -192,8 +145,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <img
@@ -232,8 +183,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <img
@@ -272,8 +221,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <div class="book-fallback tone-slate">
@@ -307,8 +254,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <img
@@ -347,8 +292,6 @@
           rel="noopener noreferrer"
         >
           <div class="book-bay">
-            <span class="book-lamp" aria-hidden="true"></span>
-            <span class="book-spotlight" aria-hidden="true"></span>
             <div class="book-3d">
               <div class="book-face">
                 <div class="book-fallback tone-charcoal">

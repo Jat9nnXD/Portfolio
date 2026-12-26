@@ -1125,37 +1125,9 @@
       showToast("Opening mail client...");
     });
   }
-  /* ---------- Lamplit 3D Bookshelf (books.html) ---------- */
+  /* ---------- 3D Bookshelf Filter Tabs (books.html) ---------- */
   const bookshelfRoot = document.getElementById("bookshelf-root");
   if (bookshelfRoot) {
-    const lightsBtn = document.getElementById("reading-lights-toggle");
-    const LIGHTS_KEY = "jat9nn-reading-lights";
-    let lightsOn = (() => {
-      try {
-        return localStorage.getItem(LIGHTS_KEY) !== "off";
-      } catch {
-        return true;
-      }
-    })();
-
-    function applyLights(on) {
-      bookshelfRoot.setAttribute("data-lights", on ? "on" : "off");
-      if (lightsBtn) lightsBtn.setAttribute("aria-pressed", String(on));
-    }
-    applyLights(lightsOn);
-
-    if (lightsBtn) {
-      lightsBtn.addEventListener("click", () => {
-        lightsOn = !lightsOn;
-        try {
-          localStorage.setItem(LIGHTS_KEY, lightsOn ? "on" : "off");
-        } catch {
-          // Ignore storage errors
-        }
-        applyLights(lightsOn);
-      });
-    }
-
     const shelfTabs = document.querySelectorAll(".shelf-tab");
     const shelfBooks = document.querySelectorAll(".shelf-book");
     const shelfEmpty = document.getElementById("shelf-empty");

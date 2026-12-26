@@ -1899,28 +1899,22 @@ a:hover .ext-arrow {
    ========================================================= */
 
 .bookshelf-section {
-  --shelf-banner-bg: #14120e;
-  --shelf-banner-border: rgba(245, 185, 95, 0.16);
-  --shelf-strip-bg: #11100d;
-  --shelf-bay-bg: rgba(255, 214, 150, 0.025);
+  --shelf-banner-bg: var(--surface);
+  --shelf-banner-border: var(--border);
+  --shelf-strip-bg: var(--bg);
+  --shelf-bay-bg: var(--surface-2);
   --shelf-ledge-top: #7c5c3e;
   --shelf-ledge-bot: #3f2d1e;
-  --shelf-amber: #f5b659;
-  --shelf-amber-soft: rgba(245, 182, 89, 0.22);
-  --shelf-spot: rgba(245, 189, 98, 0.18);
   padding-top: 1.5rem;
 }
 
 html[data-theme="light"] .bookshelf-section {
-  --shelf-banner-bg: #f3f2e7;
-  --shelf-banner-border: rgba(145, 112, 58, 0.2);
-  --shelf-strip-bg: #fbf8ef;
-  --shelf-bay-bg: rgba(236, 200, 130, 0.08);
+  --shelf-banner-bg: #f4f3ec;
+  --shelf-banner-border: var(--border);
+  --shelf-strip-bg: #faf9f5;
+  --shelf-bay-bg: rgba(9, 9, 11, 0.02);
   --shelf-ledge-top: #c8a27a;
   --shelf-ledge-bot: #8c6642;
-  --shelf-amber: #c27816;
-  --shelf-amber-soft: rgba(217, 154, 48, 0.28);
-  --shelf-spot: rgba(235, 184, 90, 0.26);
 }
 
 /* Status Tabs */
@@ -1976,10 +1970,10 @@ html[data-theme="light"] .bookshelf-section {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 2.3rem 1.85rem 1.85rem;
+  padding: 2rem 1.85rem 1.75rem;
   background: var(--shelf-banner-bg);
   border: 1px solid var(--shelf-banner-border);
-  border-bottom: none;
+  border-bottom: 1px dashed var(--border);
   border-radius: 12px 12px 0 0;
 }
 
@@ -2447,7 +2441,7 @@ html[data-theme="light"] .bookshelf-section {
 }
 
 .book-status-tag {
-  color: var(--shelf-amber);
+  color: var(--ink-muted);
 }
 
 .shelf-empty {
