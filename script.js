@@ -1125,6 +1125,88 @@
       showToast("Opening mail client...");
     });
   }
+  /* ---------- Lamplit 3D Bookshelf (books.html) ---------- */
+  const bookshelfRoot = document.getElementById("bookshelf-root");
+  if (bookshelfRoot) {
+    const lightsBtn = document.getElementById("reading-lights-toggle");
+    const LIGHTS_KEY = "jat9nn-reading-lights";
+    let lightsOn = (() => {
+      try {
+        return localStorage.getItem(LIGHTS_KEY) !== "off";
+      } catch {
+        return true;
+      }
+    })();
+
+    function applyLights(on) {
+      bookshelfRoot.setAttribute("data-lights", on ? "on" : "off");
+      if (lightsBtn) lightsBtn.setAttribute("aria-pressed", String(on));
+    }
+    applyLights(lightsOn);
+
+    if (lightsBtn) {
+      lightsBtn.addEventListener("click", () => {
+        lightsOn = !lightsOn;
+        try {
+          localStorage.setItem(LIGHTS_KEY, lightsOn ? "on" : "off");
+        } catch {
+          // Ignore storage errors
+        }
+        applyLights(lightsOn);
+      });
+    }
+
+    const shelfTabs = document.querySelectorAll(".shelf-tab");
+    const shelfBooks = document.querySelectorAll(".shelf-book");
+    const shelfEmpty = document.getElementById("shelf-empty");
+    const activeCountEl = document.getElementById("shelf-active-count");
+    const activeLabelEl = document.getElementById("shelf-active-label");
+
+    const counts = { all: shelfBooks.length, read: 0, reading: 0, want: 0 };
+    shelfBooks.forEach((b) => {
+      const s = b.dataset.status;
+      if (s === "read") counts.read++;
+      else if (s === "reading") counts.reading++;
+      else if (s === "want") counts.want++;
+    });
+
+    const setCount = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+    setCount("count-all", counts.all);
+    setCount("count-read", counts.read);
+    setCount("count-reading", counts.reading);
+    setCount("count-want", counts.want);
+
+    const labels = {
+      all: "VOLUMES · ALL BOOKS",
+      read: "VOLUMES · READ",
+      reading: "VOLUMES · READING",
+      want: "VOLUMES · WANT TO READ",
+    };
+
+    shelfTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.shelfFilter || "all";
+        shelfTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        let visible = 0;
+        shelfBooks.forEach((book) => {
+          const show = filter === "all" || book.dataset.status === filter;
+          book.hidden = !show;
+          if (show) visible++;
+        });
+        if (activeCountEl) activeCountEl.textContent = String(visible);
+        if (activeLabelEl) activeLabelEl.textContent = labels[filter] || labels.all;
+        if (shelfEmpty) shelfEmpty.hidden = visible > 0;
+      });
+    });
+  }
+
   // Auto-load original monochrome cat companion on every page
   if (!document.getElementById("cat-companion-script")) {
     const catScript = document.createElement("script");
