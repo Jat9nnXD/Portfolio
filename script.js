@@ -247,24 +247,91 @@
   setInterval(updateLiveScheduleStatus, 30000);
 
   /* ---------- Theme Toggle ---------- */
+  const THEME_STORAGE_KEY = "jat9nn-portfolio-theme";
   const themeBtn = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
 
   function applyTheme(theme) {
     const isLight = theme === "light";
+    const nextLabel = `Switch to ${isLight ? "Dark" : "Light"} Mode`;
     root.setAttribute("data-theme", theme);
     if (themeIcon) themeIcon.innerHTML = isLight ? MOON_ICON_SVG : SUN_ICON_SVG;
-    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isLight));
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isLight));
+      themeBtn.setAttribute("aria-label", nextLabel);
+      themeBtn.setAttribute("title", nextLabel);
+    }
     try {
-      localStorage.setItem("jat9nn-portfolio-theme", theme);
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // Ignore storage errors
     }
   }
 
+  function getToggleOrigin(origin) {
+    if (origin && typeof origin.x === "number" && typeof origin.y === "number") {
+      return { x: origin.x, y: origin.y };
+    }
+    const target =
+      origin && origin.currentTarget instanceof HTMLElement
+        ? origin.currentTarget
+        : origin instanceof HTMLElement
+          ? origin
+          : themeBtn;
+    if (target) {
+      const rect = target.getBoundingClientRect();
+      if (rect.width > 0 || rect.height > 0) {
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      }
+    }
+    return { x: window.innerWidth - 48, y: 28 };
+  }
+
+  function toggleTheme(origin) {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (typeof document.startViewTransition !== "function" || prefersReducedMotion) {
+      applyTheme(next);
+      return;
+    }
+
+    const { x, y } = getToggleOrigin(origin);
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      applyTheme(next);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 460,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {
+        // Ignore aborted transitions from rapid clicks
+      });
+  }
+
   const savedTheme = (() => {
     try {
-      return localStorage.getItem("jat9nn-portfolio-theme");
+      return localStorage.getItem(THEME_STORAGE_KEY);
     } catch {
       return null;
     }
@@ -272,9 +339,8 @@
   applyTheme(savedTheme === "light" ? "light" : "dark");
 
   if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      applyTheme(next);
+    themeBtn.addEventListener("click", (e) => {
+      toggleTheme(e);
     });
   }
 
