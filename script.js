@@ -127,12 +127,13 @@
   }
 
   function renderSnow() {
+    snowRaf = null;
+    if (!snowEnabled || document.hidden) return;
     const ctx = snowCanvas.getContext("2d");
     const w = snowCanvas.width;
     const h = snowCanvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    if (!snowEnabled) return;
     const isLight = root.getAttribute("data-theme") === "light";
 
     for (const f of flakes) {
@@ -164,7 +165,7 @@
       snowBtn.classList.toggle("snow-on", snowEnabled);
       snowBtn.setAttribute("aria-pressed", String(snowEnabled));
     }
-    if (snowEnabled) {
+    if (snowEnabled && !document.hidden) {
       resizeSnow();
       if (!snowRaf) snowRaf = requestAnimationFrame(renderSnow);
     } else if (snowRaf) {
@@ -172,6 +173,8 @@
       snowRaf = null;
     }
   }
+
+  document.addEventListener("visibilitychange", syncSnowState);
 
   window.addEventListener("resize", resizeSnow);
   if (snowBtn) {
@@ -365,17 +368,22 @@
   /* ---------- Hero Page Features ---------- */
   const canvas = document.getElementById("hero-banner-canvas");
   const pauseBtn = document.getElementById("banner-pause-btn");
-  let bannerPaused = false;
+  const bannerReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let bannerPaused = bannerReducedMotion;
   let bannerPhase = 0;
+  let bannerRaf = null;
 
   if (canvas) {
-    const drawBanner = () => {
+    const drawBannerFrame = () => {
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
+      const nextW = Math.floor(rect.width * dpr);
+      const nextH = Math.floor(rect.height * dpr);
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const w = rect.width;
@@ -400,14 +408,43 @@
         }
         ctx.stroke();
       }
-
-      if (!bannerPaused) bannerPhase += 0.014;
-      requestAnimationFrame(drawBanner);
     };
-    requestAnimationFrame(drawBanner);
-  }
 
-  if (pauseBtn) {
+    const tickBanner = () => {
+      bannerRaf = null;
+      if (bannerPaused || document.hidden) return;
+      bannerPhase += 0.014;
+      drawBannerFrame();
+      bannerRaf = requestAnimationFrame(tickBanner);
+    };
+
+    const syncBannerLoop = () => {
+      if (bannerPaused || document.hidden) {
+        if (bannerRaf) {
+          cancelAnimationFrame(bannerRaf);
+          bannerRaf = null;
+        }
+        drawBannerFrame();
+      } else if (!bannerRaf) {
+        bannerRaf = requestAnimationFrame(tickBanner);
+      }
+    };
+
+    document.addEventListener("visibilitychange", syncBannerLoop);
+    window.addEventListener("resize", drawBannerFrame);
+    syncBannerLoop();
+
+    if (pauseBtn) {
+      pauseBtn.textContent = bannerPaused ? "▶" : "||";
+      pauseBtn.setAttribute("aria-pressed", String(bannerPaused));
+      pauseBtn.addEventListener("click", () => {
+        bannerPaused = !bannerPaused;
+        pauseBtn.textContent = bannerPaused ? "▶" : "||";
+        pauseBtn.setAttribute("aria-pressed", String(bannerPaused));
+        syncBannerLoop();
+      });
+    }
+  } else if (pauseBtn) {
     pauseBtn.addEventListener("click", () => {
       bannerPaused = !bannerPaused;
       pauseBtn.textContent = bannerPaused ? "▶" : "||";
@@ -425,9 +462,14 @@
     const roles = cfg.roles?.length ? cfg.roles : ["Software Developer", "Cybersecurity Enthusiast"];
     let roleIndex = 0;
     setInterval(() => {
-      roleIndex = (roleIndex + 1) % roles.length;
-      roleEl.textContent = roles[roleIndex];
-    }, 2800);
+      if (document.hidden) return;
+      roleEl.classList.add("role-switching");
+      setTimeout(() => {
+        roleIndex = (roleIndex + 1) % roles.length;
+        roleEl.textContent = roles[roleIndex];
+        roleEl.classList.remove("role-switching");
+      }, 200);
+    }, 3000);
   }
 
   const clockEl = document.getElementById("hero-clock");
@@ -490,7 +532,7 @@
       musicCard.classList.toggle("is-playing", next);
       playIcon.textContent = next ? "❚❚" : "▶";
       playBtn.setAttribute("aria-pressed", String(next));
-      musicStatusLabel.textContent = next ? "NOW PLAYING · HOME" : "PAUSED · FAVORITE";
+      musicStatusLabel.textContent = next ? "Now playing · Home" : "Paused · Favorite";
     };
 
     async function refreshStreamUrlAndPlay(autoPlay = false) {
