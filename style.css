@@ -2902,6 +2902,219 @@ button.stack-pill.is-active svg {
   opacity: 1;
 }
 
+/* =========================================================
+   Microinteractions (test.mp4 Part 2 Polish)
+   ========================================================= */
+
+/* 02 · Scroll progress hairline inside sticky navbar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+/* 05 · Elastic/contained overscroll on scrollable regions */
+.nav-links,
+.cmd-list,
+.term-output,
+.mobile-drawer {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 03 · Smooth content reveal (zero layout shift) */
+.signal-reveal {
+  animation: signalFadeIn var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes signalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 04 · Live contact form input feedback */
+.form-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.form-strength-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  height: 3px;
+}
+
+.form-strength-seg {
+  border-radius: 999px;
+  background: var(--border);
+  transition: background-color var(--dur-mid) var(--ease-out);
+}
+
+.form-strength-seg.is-met {
+  background: var(--green);
+}
+
+.form-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+}
+
+.form-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.form-check::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.form-check.is-met {
+  color: var(--ink);
+}
+
+.form-check.is-met::before {
+  border-color: var(--green);
+  background: var(--green);
+  transform: scale(1.1);
+}
+
+/* 08 · Floating text-selection toolbar */
+.sel-toolbar {
+  position: fixed;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px) scale(0.96);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+html[data-theme="light"] .sel-toolbar {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.sel-toolbar.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.sel-toolbar-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.sel-toolbar-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* 09 · Subtle completion particle burst */
+.ui-particle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 70;
+  background: var(--green);
+  transform: translate(-50%, -50%) scale(1);
+  animation: particlePop 360ms var(--ease-out) forwards;
+}
+
+@keyframes particlePop {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.25);
+  }
+}
+
+/* 11 · Command palette empty-state transition */
+.cmd-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: signalFadeIn var(--dur-mid) var(--ease-out) both;
+}
+
+.cmd-empty p {
+  margin: 0;
+}
+
+.cmd-empty-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.74rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.cmd-empty-btn:hover {
+  border-color: var(--border-strong);
+}
+
 .shelf-book:hover .book-face {
   box-shadow:
     0 14px 28px rgba(0, 0, 0, 0.45),

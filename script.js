@@ -1105,6 +1105,9 @@
       }
     }
     xCopyEl.textContent = fb.text || "";
+    xCopyEl.classList.remove("signal-reveal");
+    void xCopyEl.offsetWidth;
+    xCopyEl.classList.add("signal-reveal");
     if (xDateEl) xDateEl.textContent = fb.date || "@JatinSheteXD";
     if (xBadgeEl) xBadgeEl.textContent = "READY";
   }
@@ -1154,6 +1157,9 @@
     if (liEmbedWrap) liEmbedWrap.hidden = true;
     liCopyEl.hidden = false;
     liCopyEl.textContent = fb.text || "";
+    liCopyEl.classList.remove("signal-reveal");
+    void liCopyEl.offsetWidth;
+    liCopyEl.classList.add("signal-reveal");
     if (liDateEl) liDateEl.textContent = fb.date || "in/jatinshete";
     if (liBadgeEl) liBadgeEl.textContent = "READY";
   }
@@ -1196,6 +1202,24 @@
     const q = query.trim().toLowerCase();
     const matches = cmdActions.filter((a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
     cmdList.innerHTML = "";
+    if (matches.length === 0) {
+      const li = document.createElement("li");
+      li.className = "cmd-empty";
+      const p = document.createElement("p");
+      p.textContent = `No commands matching "${query.trim()}"`;
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "cmd-empty-btn";
+      resetBtn.textContent = "Clear search";
+      resetBtn.addEventListener("click", () => {
+        cmdInput.value = "";
+        renderCmdList("");
+        cmdInput.focus();
+      });
+      li.append(p, resetBtn);
+      cmdList.appendChild(li);
+      return;
+    }
     for (const item of matches) {
       const li = document.createElement("li");
       const btn = document.createElement("button");
@@ -1303,34 +1327,208 @@
     }
   });
 
+  /* ---------- Particle Burst Helper (09 · Completion feedback) ---------- */
+  function spawnParticles(originEl) {
+    if (
+      !originEl ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+    const rect = originEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ["var(--green)", "var(--accent)", "var(--verified)"];
+    const count = 6;
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+      const dist = 18 + (i % 2) * 8;
+      const dot = document.createElement("span");
+      dot.className = "ui-particle";
+      dot.style.left = `${cx}px`;
+      dot.style.top = `${cy}px`;
+      dot.style.background = colors[i % colors.length];
+      dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 380);
+    }
+  }
+
   /* ---------- Contact Actions ---------- */
-  async function copyEmail() {
+  async function copyEmail(originEl) {
     const email = cfg.profile?.email || "jat9nn@gmail.com";
     try {
       await navigator.clipboard.writeText(email);
       showToast(`Copied ${email}`);
+      if (originEl) spawnParticles(originEl);
     } catch {
       showToast("Copy unavailable");
     }
   }
 
   const copyEmailBtn = document.getElementById("copy-email-btn");
-  if (copyEmailBtn) copyEmailBtn.addEventListener("click", copyEmail);
+  if (copyEmailBtn) copyEmailBtn.addEventListener("click", () => copyEmail(copyEmailBtn));
 
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
+    const nameInput = document.getElementById("c-name");
+    const subjInput = document.getElementById("c-subject");
+    const msgInput = document.getElementById("c-msg");
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+    /* 04 · Live input feedback before submit */
+    if (nameInput && subjInput && msgInput && submitBtn) {
+      const feedback = document.createElement("div");
+      feedback.className = "form-feedback";
+      feedback.setAttribute("aria-live", "polite");
+      feedback.innerHTML = `
+        <div class="form-strength-track">
+          <span class="form-strength-seg"></span>
+          <span class="form-strength-seg"></span>
+          <span class="form-strength-seg"></span>
+        </div>
+        <div class="form-checks">
+          <span class="form-check" data-check="name">Name</span>
+          <span class="form-check" data-check="subject">Subject</span>
+          <span class="form-check" data-check="msg">Message (10+ chars)</span>
+        </div>
+      `;
+      contactForm.insertBefore(feedback, submitBtn);
+
+      const segs = feedback.querySelectorAll(".form-strength-seg");
+      const checkName = feedback.querySelector('[data-check="name"]');
+      const checkSubj = feedback.querySelector('[data-check="subject"]');
+      const checkMsg = feedback.querySelector('[data-check="msg"]');
+
+      const updateFormFeedback = () => {
+        const hasName = nameInput.value.trim().length >= 2;
+        const hasSubj = subjInput.value.trim().length >= 3;
+        const hasMsg = msgInput.value.trim().length >= 10;
+        const metCount = [hasName, hasSubj, hasMsg].filter(Boolean).length;
+
+        checkName.classList.toggle("is-met", hasName);
+        checkSubj.classList.toggle("is-met", hasSubj);
+        checkMsg.classList.toggle("is-met", hasMsg);
+        segs.forEach((seg, idx) => seg.classList.toggle("is-met", idx < metCount));
+      };
+
+      [nameInput, subjInput, msgInput].forEach((el) =>
+        el.addEventListener("input", updateFormFeedback)
+      );
+      updateFormFeedback();
+    }
+
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("c-name").value.trim();
-      const subj = document.getElementById("c-subject").value.trim();
-      const msg = document.getElementById("c-msg").value.trim();
+      const name = nameInput.value.trim();
+      const subj = subjInput.value.trim();
+      const msg = msgInput.value.trim();
       const email = cfg.profile?.email || "jat9nn@gmail.com";
+      if (submitBtn) spawnParticles(submitBtn);
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(
         `Hi Jatin,\n\n${msg}\n\n— ${name}`
       )}`;
       showToast("Opening mail client...");
     });
   }
+
+  /* ---------- 02 · Navbar Scroll Progress Hairline ---------- */
+  const navbarEl = document.getElementById("navbar");
+  if (navbarEl) {
+    const progressEl = document.createElement("div");
+    progressEl.className = "scroll-progress";
+    progressEl.setAttribute("aria-hidden", "true");
+    navbarEl.appendChild(progressEl);
+
+    let scrollTicking = false;
+    const updateScrollProgress = () => {
+      scrollTicking = false;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressEl.style.transform = `scaleX(${ratio})`;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+
+  /* ---------- 08 · Floating Text Selection Toolbar ---------- */
+  const selToolbar = document.createElement("div");
+  selToolbar.className = "sel-toolbar";
+  selToolbar.setAttribute("role", "toolbar");
+  selToolbar.setAttribute("aria-label", "Selection actions");
+  selToolbar.innerHTML = `
+    <button type="button" class="sel-toolbar-btn" data-action="copy">Copy</button>
+    <button type="button" class="sel-toolbar-btn" data-action="search">Search</button>
+  `;
+  document.body.appendChild(selToolbar);
+
+  let currentSelectionText = "";
+  const hideSelToolbar = () => selToolbar.classList.remove("is-open");
+
+  const updateSelToolbar = () => {
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : "";
+    if (!text || text.length < 2 || !sel.rangeCount) {
+      hideSelToolbar();
+      return;
+    }
+    const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    if (anchorEl && anchorEl.closest("input, textarea, .modal-dialog")) {
+      hideSelToolbar();
+      return;
+    }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) {
+      hideSelToolbar();
+      return;
+    }
+    currentSelectionText = text;
+    const x = Math.min(window.innerWidth - 72, Math.max(72, rect.left + rect.width / 2));
+    const y = Math.max(12, rect.top - 42);
+    selToolbar.style.left = `${x}px`;
+    selToolbar.style.top = `${y}px`;
+    selToolbar.classList.add("is-open");
+  };
+
+  document.addEventListener("mouseup", () => setTimeout(updateSelToolbar, 10));
+  document.addEventListener("keyup", (e) => {
+    if (e.key === "Escape") hideSelToolbar();
+    else updateSelToolbar();
+  });
+  window.addEventListener("scroll", hideSelToolbar, { passive: true });
+  selToolbar.addEventListener("mousedown", (e) => e.preventDefault());
+  selToolbar.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".sel-toolbar-btn");
+    if (!btn || !currentSelectionText) return;
+    const action = btn.dataset.action;
+    if (action === "copy") {
+      try {
+        await navigator.clipboard.writeText(currentSelectionText);
+        showToast("Copied selection");
+        spawnParticles(btn);
+      } catch {
+        showToast("Copy unavailable");
+      }
+      hideSelToolbar();
+    } else if (action === "search") {
+      hideSelToolbar();
+      openCmdModal();
+      cmdInput.value = currentSelectionText.slice(0, 48);
+      renderCmdList(cmdInput.value);
+    }
+  });
   /* ---------- 3D Bookshelf Filter Tabs (books.html) ---------- */
   const bookshelfRoot = document.getElementById("bookshelf-root");
   if (bookshelfRoot) {
