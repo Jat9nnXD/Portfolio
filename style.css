@@ -834,6 +834,10 @@ a.now-playing-row:hover {
   display: block;
 }
 
+.now-playing-art[hidden] {
+  display: none;
+}
+
 .now-playing-meta {
   display: flex;
   flex-direction: column;
