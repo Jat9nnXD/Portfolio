@@ -44,13 +44,15 @@ window.PORTFOLIO_CONFIG = {
   defaultScheduleStatus: { label: "Awake · Building & Learning", state: "active" },
 
   music: {
-    // Live Apple Music "Now Playing" bridge (returns { isPlaying, title, artist, album?, albumArtUrl?, songUrl? })
-    // Tip: Scrobble Apple Music -> Last.fm (free), then set lastFmUser + lastFmApiKey below,
-    // OR point nowPlayingApiUrl at your own serverless endpoint so API keys stay private.
-    nowPlayingApiUrl: "",
+    // Live Spotify "Now Playing" bridge (returns { isPlaying, title, artist, album?, albumArtUrl?, songUrl? })
+    // Option A (No server needed): Connect Spotify -> Last.fm (official built-in integration),
+    //   then set lastFmUser + lastFmApiKey below.
+    // Option B (Direct Spotify API): Point nowPlayingApiUrl at a serverless function (e.g. /api/now-playing)
+    //   using SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, and SPOTIFY_REFRESH_TOKEN.
+    nowPlayingApiUrl: "/api/now-playing",
     lastFmUser: "",
     lastFmApiKey: "",
-    serviceName: "Apple Music",
+    serviceName: "Spotify",
     pollIntervalMs: 30000,
   },
 

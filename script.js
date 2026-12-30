@@ -500,7 +500,7 @@
     const npArt = document.getElementById("now-playing-art");
     const npGlyph = document.getElementById("now-playing-glyph");
     const npRow = document.getElementById("now-playing-row");
-    const serviceName = cfg.music?.serviceName || "Apple Music";
+    const serviceName = cfg.music?.serviceName || "Spotify";
 
     function renderNowPlaying(track) {
       const playing = Boolean(track && track.isPlaying && track.title);

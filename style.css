@@ -822,9 +822,9 @@ a.now-playing-row:hover {
 }
 
 .now-playing.is-playing .now-playing-icon {
-  color: #ffffff;
-  background: #fa2d48;
-  border-color: #fa2d48;
+  color: #1db954;
+  background: transparent;
+  border-color: transparent;
 }
 
 .now-playing-art {
