@@ -187,55 +187,21 @@
         </div>
       </div>
 
-      <!-- Animesh-Inspired Vinyl + Tonearm Music UI ("HOME" Track) -->
-      <div class="music-card" id="music-card" aria-label="Favorite Track Player">
-        <div class="music-main">
-          <div class="vinyl-stage" aria-hidden="true">
-            <div class="vinyl-disc" id="vinyl-disc">
-              <div class="vinyl-grooves"></div>
-              <div class="vinyl-label"><span>HOME</span></div>
-              <div class="vinyl-spindle"></div>
-            </div>
-            <svg class="vinyl-tonearm" id="vinyl-tonearm" viewBox="0 0 48 64" width="38" height="50" fill="none">
-              <circle cx="34" cy="10" r="6" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M34 10L24 44L17 52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="13" y="49" width="6" height="8" rx="1.5" transform="rotate(35 16 53)" fill="var(--accent)"/>
+      <!-- Minimal Apple Music Now Playing Status -->
+      <div class="now-playing" id="now-playing" aria-live="polite" aria-label="Now playing on Apple Music">
+        <span class="now-playing-kicker">Now playing</span>
+        <div class="now-playing-row" id="now-playing-row">
+          <div class="now-playing-icon" id="now-playing-icon" aria-hidden="true">
+            <img id="now-playing-art" class="now-playing-art" alt="" hidden />
+            <svg id="now-playing-glyph" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M19.5 3.6a.75.75 0 0 0-.65-.1L9.6 5.65A1.25 1.25 0 0 0 8.6 6.88v8.46a3.45 3.45 0 0 0-1.6-.38c-1.85 0-3.35 1.22-3.35 2.72S5.15 20.4 7 20.4s3.35-1.22 3.35-2.72V10.1l8.1-1.9v5.44a3.45 3.45 0 0 0-1.6-.38c-1.85 0-3.35 1.22-3.35 2.72s1.5 2.72 3.35 2.72 3.35-1.22 3.35-2.72V4.25a.75.75 0 0 0-.2-.65Z"/>
             </svg>
           </div>
-
-          <div class="music-info">
-            <div class="music-kicker-row">
-              <span class="live-dot green" aria-hidden="true"></span>
-              <span class="mono-kicker" id="music-status-label">Now playing · Favorite</span>
-            </div>
-            <div class="music-title-row">
-              <div>
-                <h2 class="music-title">HOME</h2>
-                <p class="music-artist">Jokhay, Umair, Talha Anjum, Talhah Yunus · <em>DESIGNERR</em></p>
-              </div>
-              <div class="music-controls">
-                <button type="button" class="ctrl-btn" id="music-restart-btn" title="Restart">⏮</button>
-                <button type="button" class="ctrl-play-btn" id="music-play-btn" aria-label="Play HOME" aria-pressed="false">
-                  <span id="play-icon">▶</span>
-                </button>
-                <button type="button" class="ctrl-btn" id="music-spotify-toggle" title="Toggle Spotify Bar">
-                  Hide Bar
-                </button>
-              </div>
-            </div>
-
-            <div class="seek-row">
-              <span class="mono-time" id="music-current-time">00:00</span>
-              <input type="range" id="music-seek" class="music-seek" min="0" max="100" value="0" aria-label="Track progress" />
-              <span class="mono-time" id="music-duration">00:30</span>
-            </div>
+          <div class="now-playing-meta">
+            <span class="now-playing-title" id="now-playing-title">Not Playing</span>
+            <span class="now-playing-sub" id="now-playing-sub">Apple Music</span>
           </div>
         </div>
-
-        <div class="spotify-embed-wrap" id="spotify-embed-wrap">
-          <div id="spotify-embed-slot"></div>
-        </div>
-        <audio id="local-audio" preload="none"></audio>
       </div>
     </section>
 

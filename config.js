@@ -44,17 +44,14 @@ window.PORTFOLIO_CONFIG = {
   defaultScheduleStatus: { label: "Awake · Building & Learning", state: "active" },
 
   music: {
-    title: "HOME",
-    artist: "Jokhay, Umair, Talha Anjum, Talhah Yunus",
-    album: "DESIGNERR",
-    spotifyUri: "spotify:track:1lKjz4ecFHCydf5LHuKJyh",
-    spotifyUrl: "https://open.spotify.com/track/1lKjz4ecFHCydf5LHuKJyh?si=c389f7fcfb534522",
-    spotifyEmbedUrl: "https://open.spotify.com/embed/track/1lKjz4ecFHCydf5LHuKJyh?utm_source=generator&theme=0",
-    // Direct DRM-free AAC audio stream (official iTunes preview) + auto-refresh lookup
-    audioStreamUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/11/d7/8c11d74d-1cdb-22fd-f853-7a9c8c285da6/mzaf_10172745968111173608.plus.aac.p.m4a",
-    itunesLookupUrl: "https://itunes.apple.com/search?term=HOME+Jokhay+Umair+Talha+Anjum&entity=song&limit=1",
-    // Optional: drop your own full MP3 (e.g. "assets/home.mp3") to play the full track
-    localAudioUrl: "",
+    // Live Apple Music "Now Playing" bridge (returns { isPlaying, title, artist, album?, albumArtUrl?, songUrl? })
+    // Tip: Scrobble Apple Music -> Last.fm (free), then set lastFmUser + lastFmApiKey below,
+    // OR point nowPlayingApiUrl at your own serverless endpoint so API keys stay private.
+    nowPlayingApiUrl: "",
+    lastFmUser: "",
+    lastFmApiKey: "",
+    serviceName: "Apple Music",
+    pollIntervalMs: 30000,
   },
 
   live: {

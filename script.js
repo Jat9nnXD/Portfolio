@@ -492,6 +492,103 @@
     setInterval(updateClock, 1000);
   }
 
+  /* ---------- Minimal Apple Music Now Playing ---------- */
+  const nowPlayingEl = document.getElementById("now-playing");
+  if (nowPlayingEl) {
+    const npTitle = document.getElementById("now-playing-title");
+    const npSub = document.getElementById("now-playing-sub");
+    const npArt = document.getElementById("now-playing-art");
+    const npGlyph = document.getElementById("now-playing-glyph");
+    const npRow = document.getElementById("now-playing-row");
+    const serviceName = cfg.music?.serviceName || "Apple Music";
+
+    function renderNowPlaying(track) {
+      const playing = Boolean(track && track.isPlaying && track.title);
+      nowPlayingEl.classList.toggle("is-playing", playing);
+      if (playing) {
+        npTitle.textContent = track.title;
+        npSub.textContent = track.artist || serviceName;
+        if (track.albumArtUrl && npArt) {
+          npArt.src = track.albumArtUrl;
+          npArt.hidden = false;
+          if (npGlyph) npGlyph.style.display = "none";
+        } else if (npArt) {
+          npArt.hidden = true;
+          if (npGlyph) npGlyph.style.display = "";
+        }
+        if (track.songUrl && npRow) {
+          npRow.style.cursor = "pointer";
+          npRow.onclick = () => window.open(track.songUrl, "_blank", "noopener");
+        }
+      } else {
+        npTitle.textContent = "Not Playing";
+        npSub.textContent = serviceName;
+        if (npArt) npArt.hidden = true;
+        if (npGlyph) npGlyph.style.display = "";
+        if (npRow) {
+          npRow.style.cursor = "";
+          npRow.onclick = null;
+        }
+      }
+    }
+
+    async function fetchNowPlaying() {
+      if (document.hidden) return;
+      const apiUrl = cfg.music?.nowPlayingApiUrl;
+      const lfmUser = cfg.music?.lastFmUser;
+      const lfmKey = cfg.music?.lastFmApiKey;
+
+      if (apiUrl) {
+        try {
+          const res = await fetch(apiUrl);
+          if (res.ok) {
+            const data = await res.json();
+            renderNowPlaying(data);
+            return;
+          }
+        } catch {
+          // Fall through to idle
+        }
+      } else if (lfmUser && lfmKey) {
+        try {
+          const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(
+            lfmUser
+          )}&api_key=${encodeURIComponent(lfmKey)}&format=json&limit=1`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            const recent = data?.recenttracks?.track?.[0];
+            const isNowPlaying = Boolean(recent?.["@attr"]?.nowplaying === "true");
+            const art = recent?.image?.find((i) => i.size === "medium")?.["#text"] || "";
+            renderNowPlaying(
+              isNowPlaying
+                ? {
+                    isPlaying: true,
+                    title: recent.name,
+                    artist: recent.artist?.["#text"] || serviceName,
+                    albumArtUrl: art,
+                    songUrl: recent.url || "",
+                  }
+                : null
+            );
+            return;
+          }
+        } catch {
+          // Fall through to idle
+        }
+      }
+
+      renderNowPlaying(null);
+    }
+
+    fetchNowPlaying();
+    const pollMs = Math.max(15000, Number(cfg.music?.pollIntervalMs) || 30000);
+    setInterval(fetchNowPlaying, pollMs);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) fetchNowPlaying();
+    });
+  }
+
   /* ---------- Animesh-Style Vinyl Music UI ("HOME" Real Audio + Spotify Bar) ---------- */
   const musicCard = document.getElementById("music-card");
   const playBtn = document.getElementById("music-play-btn");
